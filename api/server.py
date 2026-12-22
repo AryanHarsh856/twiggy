@@ -1,0 +1,66 @@
+from fastapi.security import HTTPAuthorizationCredentials
+from mcp.server import MCPServer
+from mcp.server.mcpserver import Context
+import main
+
+mcp = MCPServer("Twiggy")
+
+def get_card(ctx):
+    header = ctx.headers.get("authorization", "")
+    token = header.replace("Bearer ", "")
+    return HTTPAuthorizationCredentials(scheme="Bearer", credentials=token)
+
+@mcp.tool()
+def search_restaurants(ctx: Context, cuisine: str = "", rating: float = 0,
+                       veg_only: bool = False, max_price: int = 0,
+                       max_minutes: int = 0, min_spice: int = 0) -> list[dict]:
+    """Find open restaurants and safe dishes for the user."""
+    card = get_card(ctx)
+    return main.restaurants(cuisine, rating, veg_only, max_price, max_minutes, min_spice, card)
+
+@mcp.tool()
+def get_menu(ctx: Context, restaurant_id: str) -> list[dict]:
+    """Show the safe dishes of one restaurant."""
+    card = get_card(ctx)
+    return main.menu(restaurant_id, card)
+
+@mcp.tool()
+def add_to_cart(ctx: Context, dish_id: str, quantity: int = 1) -> dict:
+    """Put a dish in the cart. quantity is the new total for that dish."""
+    card = get_card(ctx)
+    item = main.CartItem(dish_id=dish_id, quantity=quantity)
+    return main.add_to_cart(item, card)
+
+@mcp.tool()
+def view_cart(ctx: Context) -> dict:
+    """Show the dishes and total in the user's cart."""
+    card = get_card(ctx)
+    return main.view_cart(card)
+
+
+@mcp.tool()
+def preview_order(ctx: Context) -> dict:
+    """Show the bill. Show it to the user and wait for their yes."""
+    card = get_card(ctx)
+    return main.preview_order(card)
+
+@mcp.tool()
+def place_order(ctx: Context, confirmation_id: str, confirm_large: bool = False) -> dict:
+    """Order only after the user says yes. Above 2000, ask the user again, then set confirm_large."""
+    card = get_card(ctx)
+    order = main.Order(confirmation_id=confirmation_id, confirm_large=confirm_large)
+    return main.place_order(order, card)
+
+@mcp.tool()
+def track_order(ctx: Context, order_id: int) -> dict:
+    """Show the status of an order."""
+    card = get_card(ctx)
+    return main.track_order(order_id, card)
+
+@mcp.tool()
+def cancel_order(ctx: Context, order_id: int) -> dict:
+    """Cancel an order."""
+    card = get_card(ctx)
+    return main.cancel_order(order_id, card)
+
+mcp.run(transport="streamable-http", port=8000)
