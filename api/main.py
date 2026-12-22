@@ -217,9 +217,14 @@ def get_cart(db, user_id):
 @app.post("/cart")
 def add_to_cart(item: CartItem, card = Depends(key_card)):
     user = me(card)
-    if item.quantity < 1:
-        raise HTTPException(400, "Quantity must be 1 or more")
+    if item.quantity < 0:
+        raise HTTPException(400, "Quantity cannot be negative")
 
+    if item.quantity == 0:
+        with connect() as db:
+            db.execute("DELETE FROM cart_items WHERE user_id = %s AND dish_id = %s", (user["id"], item.dish_id))
+        return {"message": "Removed from cart"}
+    
     with connect() as db:
         dish = get_dish(db, item.dish_id)
         if dish is None:

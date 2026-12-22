@@ -26,7 +26,7 @@ def get_menu(ctx: Context, restaurant_id: str) -> list[dict]:
 
 @mcp.tool()
 def add_to_cart(ctx: Context, dish_id: str, quantity: int = 1) -> dict:
-    """Put a dish in the cart. quantity is the new total for that dish."""
+    """Put a dish in the cart. quantity is the new total. Use 0 to remove the dish."""
     card = get_card(ctx)
     item = main.CartItem(dish_id=dish_id, quantity=quantity)
     return main.add_to_cart(item, card)
