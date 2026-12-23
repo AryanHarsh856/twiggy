@@ -1,3 +1,4 @@
+import contextlib
 from fastapi.security import HTTPAuthorizationCredentials
 from mcp.server import MCPServer
 from mcp.server.mcpserver import Context
@@ -63,4 +64,13 @@ def cancel_order(ctx: Context, order_id: int) -> dict:
     card = get_card(ctx)
     return main.cancel_order(order_id, card)
 
-mcp.run(transport="streamable-http", port=8000)
+mcp_app = mcp.streamable_http_app(stateless_http=True, json_response=True)
+
+@contextlib.asynccontextmanager
+async def lifespan(app):
+    async with mcp.session_manager.run():
+        yield
+
+app = main.app
+app.router.lifespan_context = lifespan
+app.mount("/", mcp_app)
