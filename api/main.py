@@ -377,3 +377,22 @@ def cancel_order(order_id: int, card = Depends(key_card)):
             raise HTTPException(400, "Too late to cancel")
         db.execute("UPDATE orders SET cancelled = true WHERE id = %s", (order_id,))
     return {"order_id": order_id, "status": "CANCELLED"}
+
+
+class ProfileUpdate(BaseModel):
+    address: str
+    budget: int
+
+@app.put("/me")
+def update_me(data: ProfileUpdate, card = Depends(key_card)):
+    user = me(card)
+
+    if data.budget < 1:
+        raise HTTPException(400, "Budget must be more than 0")
+
+    with connect() as db:
+        db.execute(
+            "UPDATE users SET address = %s, budget = %s WHERE id = %s",
+            (data.address, data.budget, user["id"]))
+
+    return me(card)
