@@ -268,7 +268,7 @@ def get_shop(db, shop_id):
     return db.execute("SELECT * FROM restaurants WHERE id = %s", (shop_id,)).fetchone()
 
 def make_bill(db, user):
-    items = ""
+    items = f"Deliver to {user['address'] or user['city']}. "
     total = 0
 
     for c in get_cart(db, user["id"]):
