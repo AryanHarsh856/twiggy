@@ -412,3 +412,11 @@ def update_me(data: ProfileUpdate, card = Depends(key_card)):
             (data.address, data.budget, user["id"]))
 
     return me(card)
+
+
+
+from fastapi.responses import RedirectResponse
+
+@app.get("/")
+def home():
+    return RedirectResponse("/docs")
