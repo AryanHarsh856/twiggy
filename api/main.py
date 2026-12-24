@@ -168,12 +168,28 @@ def restaurants(cuisine: str = "", rating: float = 0, veg_only: bool = False,
 
     return result
 
+same_words = {
+    "peanuts": ["peanut"],
+    "nuts": ["peanut", "tree_nut"],
+    "nut": ["peanut", "tree_nut"],
+    "tree nuts": ["tree_nut"],
+    "tree nut": ["tree_nut"],
+    "milk": ["dairy"],
+    "lactose": ["dairy"],
+    "eggs": ["egg"],
+    "soya": ["soy"],
+    "wheat": ["gluten"],
+    "prawn": ["shellfish"],
+    "prawns": ["shellfish"],
+}
 
 def is_safe(user, dish):
     
     for allergen in user["allergens"]:
-        if allergen.lower() in dish["allergens"]:
-            return False
+         word = allergen.lower().strip()
+         for name in same_words.get(word, [word]):
+            if name in dish["allergens"]:
+                return False
 
     
     if user["diet"] == "veg" and dish["veg_type"] != "veg":
