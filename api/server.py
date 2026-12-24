@@ -74,3 +74,19 @@ async def lifespan(app):
 app = main.app
 app.router.lifespan_context = lifespan
 app.mount("/", mcp_app)
+
+
+
+from fastapi.responses import JSONResponse
+from fastapi.concurrency import run_in_threadpool
+
+@app.middleware("http")
+async def need_token(request, call_next):
+    if request.url.path.startswith("/mcp"):
+        token = request.headers.get("authorization", "").replace("Bearer ", "")
+        card = HTTPAuthorizationCredentials(scheme="Bearer", credentials=token)
+        try:
+            await run_in_threadpool(main.me, card)
+        except main.HTTPException:
+            return JSONResponse({"error": "Please log in"}, status_code=401)
+    return await call_next(request)
