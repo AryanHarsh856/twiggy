@@ -1,3 +1,5 @@
+import os
+from mcp.server.transport_security import TransportSecuritySettings
 import contextlib
 from fastapi.security import HTTPAuthorizationCredentials
 from mcp.server import MCPServer
@@ -64,7 +66,9 @@ def cancel_order(ctx: Context, order_id: int) -> dict:
     card = get_card(ctx)
     return main.cancel_order(order_id, card)
 
-mcp_app = mcp.streamable_http_app(stateless_http=True, json_response=True)
+host = os.getenv("RENDER_EXTERNAL_HOSTNAME", "localhost")
+security = TransportSecuritySettings(allowed_hosts=[host, "localhost:*", "127.0.0.1:*"])
+mcp_app = mcp.streamable_http_app(stateless_http=True, json_response=True, transport_security=security)
 
 @contextlib.asynccontextmanager
 async def lifespan(app):
