@@ -4,3 +4,4 @@ psycopg[binary]==3.3.10
 bcrypt==5.1.0
 python-dotenv==1.2.4
 mcp==2.4.0
+google-genai==3.12.0
