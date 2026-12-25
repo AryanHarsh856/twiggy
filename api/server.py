@@ -5,6 +5,7 @@ from fastapi.security import HTTPAuthorizationCredentials
 from mcp.server import MCPServer
 from mcp.server.mcpserver import Context
 import main
+import chat
 
 mcp = MCPServer("Twiggy")
 
@@ -76,6 +77,7 @@ async def lifespan(app):
         yield
 
 app = main.app
+app.include_router(chat.router)
 app.router.lifespan_context = lifespan
 app.mount("/", mcp_app)
 
