@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twiggy Genie</title>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Poppins, sans-serif; color: #2b1330; }
+  .hide { display: none !important; }
+  input, select, button { font: inherit; padding: 12px 18px; border-radius: 30px; border: 2px solid #f1d5c8; }
+  button { border: 0; cursor: pointer; font-weight: 600; color: white; background: linear-gradient(90deg, #ff5a1f, #e8246c); }
+  button:disabled { opacity: .5; }
+
+  #welcome { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; text-align: center; overflow: hidden; background: linear-gradient(135deg, #ff9a1f, #ff4d5a 50%, #8a2be2); }
+  h1 { font: clamp(64px, 14vw, 140px)/1 Lobster, cursive; color: white; margin: 0; text-shadow: 0 8px 0 #0003; }
+  #welcome > p { color: white; font-size: 20px; margin: 0; }
+  .food { position: absolute; font-size: 64px; animation: float 4s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-22px) rotate(12deg); } }
+  .card { background: white; border-radius: 28px; padding: 24px; width: min(380px, 100%); display: flex; flex-direction: column; gap: 10px; z-index: 1; }
+  .card input, .card select { width: 100%; }
+  .big { display: flex; gap: 12px; z-index: 1; }
+  .big button { background: white; color: #e8246c; font-size: 18px; padding: 14px 32px; }
+
+  #app { height: 100vh; display: flex; flex-direction: column; background: #fff6ee; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; color: white; background: linear-gradient(90deg, #ff7a1f, #e8246c, #8a2be2); }
+  header b { font: 32px Lobster, cursive; }
+  .body { flex: 1; display: flex; min-height: 0; }
+  main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  #messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 75%; padding: 12px 16px; border-radius: 20px; white-space: pre-wrap; background: white; box-shadow: 0 2px 8px #0001; align-self: flex-start; }
+  .user { align-self: flex-end; color: white; background: linear-gradient(90deg, #ff5a1f, #e8246c); }
+  .tool { font-size: 12px; background: #f0e6ff; color: #5b21b6; box-shadow: none; padding: 6px 12px; }
+  .bar { display: flex; gap: 8px; padding: 12px 20px; flex-wrap: wrap; }
+  .bar input { flex: 1; min-width: 0; }
+  .chip { background: white; color: #e8246c; border: 2px solid #ffc4d6; padding: 6px 14px; font-size: 14px; }
+  aside { width: 290px; background: white; padding: 20px; overflow-y: auto; white-space: pre-line; border-left: 2px dashed #ffc4a8; }
+  @media (max-width: 700px) { .body { flex-direction: column; } aside { width: auto; max-height: 150px; } .food { font-size: 40px; } }
+  @import url("https://fonts.googleapis.com/css2?family=Shrikhand&family=Space+Mono&display=swap");
+  #welcome { position: relative; background: radial-gradient(circle at 50% 110%, #ff7a1f, #7b1e7a 40%, #12082b 75%); }
+  #welcome::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 26px; border-top: 2px solid #ffffff55;
+    background: radial-gradient(circle at 20px 12px, #ffd23f 7px, transparent 9px) 0 0 / 80px 26px,
+                radial-gradient(circle at 60px 12px, #3df5c4 7px, transparent 9px) 0 0 / 80px 26px; }
+  h1 { font-family: Shrikhand, cursive; color: #fff4d6; text-shadow: 0 0 10px #ff2e88, 0 0 30px #ff2e88, 0 0 60px #ff7a1f; }
+  .lamp { font-size: 72px; filter: drop-shadow(0 0 24px #ffd23f); animation: float 3s ease-in-out infinite; }
+  .card { background: #fff8ecee; box-shadow: 0 0 40px #ff2e8877; }
+  header { background: #12082b; border-bottom: 4px dotted #ffd23f; }
+  header b { font-family: Shrikhand, cursive; text-shadow: 0 0 12px #ff2e88; }
+  #app { background: #1b0f35; }
+  .msg { background: #2f1e57; color: #fff4d6; border-bottom-left-radius: 4px; }
+  .user { background: linear-gradient(90deg, #ffd23f, #ff7a1f); color: #2b1330; border-bottom-left-radius: 20px; border-bottom-right-radius: 4px; }
+  .tool { background: transparent; color: #3df5c4; border: 1px dashed #3df5c4; font-family: "Space Mono", monospace; }
+  .chip { background: transparent; color: #ffd23f; border-color: #ffd23f; }
+  aside { background: #fffdf3; font-family: "Space Mono", monospace; margin: 16px; border: 0; border-top: 6px dashed #1b0f35; border-bottom: 6px dashed #1b0f35; box-shadow: 0 0 24px #ffd23f55; }
+  @media (prefers-reduced-motion: reduce) { .food, .lamp { animation: none; } }
+
+  #app { background: linear-gradient(160deg, #063f46, #0b7a75 55%, #12355b); }
+
+  h1 { line-height: 1.3; margin-bottom: 16px; }
+  #app { background: linear-gradient(160deg, #3b0a2a, #8f1d3f 55%, #c2541b); }
+</style>
+</head>
+<body>
+<div id="welcome">
+  <span class="food" style="top:8%;left:8%">🍕</span>
+  <span class="food" style="top:12%;right:10%;animation-delay:1s">🍔</span>
+  <span class="food" style="top:45%;left:5%;animation-delay:2s">🍜</span>
+  <span class="food" style="top:50%;right:6%;animation-delay:.5s">🥘</span>
+  <span class="food" style="bottom:8%;left:14%;animation-delay:1.5s">🍩</span>
+  <span class="food" style="bottom:10%;right:15%;animation-delay:2.5s">🌮</span>
+  <h1>Twiggy</h1>
+  <p>Your food genie. Just say what you’re craving ✨</p>
+  <div class="big">
+    <button onclick="openForm('login')">Log in</button>
+    <button onclick="openForm('signup')">Sign up</button>
+  </div>
+  <div class="card hide" id="form">
+    <b id="formTitle"></b>
+    <input id="email" type="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Password">
+    <div class="card hide" id="extra" style="padding:0;width:100%">
+      <select id="diet"><option>veg</option><option>nonveg</option><option>eggetarian</option><option>jain</option></select>
+      <select id="city"><option>Bengaluru</option><option>Chennai</option><option>Delhi</option><option>Hyderabad</option><option>Mumbai</option><option>Pune</option></select>
+      <input id="allergens" placeholder="Allergies, e.g. peanut, dairy">
+    </div>
+    <button id="go" onclick="submitForm()"></button>
+    <span id="error"></span>
+  </div>
+</div>
+
+<div id="app" class="hide">
+  <header><b>🧞 Twiggy Genie</b><button onclick="location.reload()">Log out</button></header>
+  <div class="body">
+    <main>
+      <div id="messages"></div>
+      <div class="bar">
+        <button class="chip" onclick="ask('Something spicy under 300')">🌶️ Spicy under ₹300</button>
+        <button class="chip" onclick="ask('A dessert under 150')">🍨 Dessert</button>
+        <button class="chip" onclick="ask('Where is my order?')">🛵 My order</button>
+      </div>
+      <div class="bar">
+        <input id="text" placeholder="Message Genie…">
+        <button id="send" onclick="send()">Send ➤</button>
+      </div>
+    </main>
+    <aside><b>🛒 Your cart</b><div id="cart">Empty</div></aside>
+  </div>
+</div>
+
+<script>
+let token = "", lastId = "", note = "", mode = "login";
+const el = id => document.getElementById(id);
+
+async function call(method, path, body) {
+  const reply = await fetch(path, {
+    method: method,
+    headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const data = await reply.json().catch(() => ({}));
+  if (!reply.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Something went wrong");
+  return data;
+}
+
+function openForm(choice) {
+  mode = choice;
+  el("form").classList.remove("hide");
+  el("extra").classList.toggle("hide", mode === "login");
+  el("formTitle").textContent = mode === "login" ? "Welcome back 👋" : "Join Twiggy 🎉";
+  el("go").textContent = mode === "login" ? "Log in" : "Create account";
+  el("error").textContent = "";
+}
+
+async function submitForm() {
+  const account = { email: el("email").value, password: el("password").value };
+  try {
+    if (mode === "signup") {
+      await call("POST", "/signup", { ...account, diet: el("diet").value, city: el("city").value,
+        allergens: el("allergens").value.split(",").map(a => a.trim()).filter(a => a) });
+    }
+    token = (await call("POST", "/login", account)).token;
+    el("welcome").classList.add("hide");
+    el("app").classList.remove("hide");
+    show("Hi! I’m Genie 🧞 What would you like to eat?");
+    loadCart();
+  } catch (error) { el("error").textContent = error.message; }
+}
+
+function show(text, type = "") {
+  const box = document.createElement("div");
+  box.className = "msg " + type;
+  box.textContent = text;
+  el("messages").appendChild(box);
+  el("messages").scrollTop = el("messages").scrollHeight;
+  return box;
+}
+
+async function loadCart() {
+  const data = await call("GET", "/cart");
+  const lines = data.items.map(i => i.quantity + " × " + i.name + " (₹" + i.price + ")");
+  el("cart").textContent = lines.length ? lines.join("\n") + "\n\nTotal: ₹" + data.total : "Empty";
+}
+
+function ask(text) {
+  if (el("send").disabled) return;
+  el("text").value = text;
+  send();
+}
+
+async function send() {
+  const text = el("text").value.trim();
+  if (!text) return;
+  el("text").value = "";
+  el("send").disabled = true;
+  document.querySelectorAll(".confirm").forEach(b => b.remove());
+  show(text, "user");
+  const typing = show("Genie is thinking… 🍳");
+  try {
+    const data = await call("POST", "/chat", { message: note + text, last_id: lastId });
+    note = "";
+    lastId = data.last_id;
+    typing.remove();
+    data.tools.forEach(t => show("🔧 " + t.tool + " " + JSON.stringify(t.input) + (t.failed ? " (failed)" : ""), "tool"));
+    show(data.reply.replaceAll("**", ""));
+    if (data.bill) showBill(data.bill);
+    await loadCart();
+  } catch (error) { typing.remove(); show("⚠️ " + error.message); }
+  el("send").disabled = false;
+}
+
+function showBill(bill) {
+  show("🧾 " + bill.items + "\nTotal: ₹" + bill.total);
+  const button = document.createElement("button");
+  button.className = "confirm";
+  button.textContent = "✅ Confirm order";
+  button.onclick = async () => {
+    const large = bill.total > 2000;
+    if (large && !window.confirm("This order is above ₹2,000. Place it?")) return;
+    button.remove();
+    try {
+      const order = await call("POST", "/order", { confirmation_id: bill.confirmation_id, confirm_large: large });
+      show("🎉 Order " + order.order_id + " placed! Total ₹" + order.total);
+      note = "(Order " + order.order_id + " was placed.) ";
+      await loadCart();
+    } catch (error) { show("⚠️ " + error.message); }
+  };
+  el("messages").appendChild(button);
+  el("messages").scrollTop = el("messages").scrollHeight;
+}
+
+el("text").addEventListener("keydown", e => { if (e.key === "Enter" && !el("send").disabled) send(); });
+el("password").addEventListener("keydown", e => { if (e.key === "Enter") submitForm(); });
+
+document.querySelector("h1").insertAdjacentHTML("beforebegin", '<div class="lamp">🪔</div>');
+
+const wishes = ["a crispy dosa", "spicy noodles", "butter paneer", "something sweet"];
+let next = 0;
+setInterval(() => {
+  document.querySelector("#welcome > p").textContent = "Your wish: " + wishes[next++ % wishes.length] + " ✨";
+}, 2000);
+
+document.querySelector(".chip").insertAdjacentHTML("beforebegin",
+  `<button class="chip" onclick="ask('Surprise me with something tasty within my budget')">🪔 Surprise me</button>`);
+
+const cartBox = document.querySelector("aside");
+document.querySelector("header b").insertAdjacentHTML("afterend",
+  '<button id="cartButton" style="margin-left:auto;margin-right:10px">🛒 Hide cart</button>');
+
+el("cartButton").onclick = async () => {
+  const hidden = cartBox.classList.toggle("hide");
+  el("cartButton").textContent = hidden ? "🛒 View cart" : "🛒 Hide cart";
+  if (!hidden) await loadCart();
+};
+</script>
+</body>
+</html>

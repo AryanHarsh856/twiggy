@@ -143,7 +143,7 @@ def restaurants(cuisine: str = "", rating: float = 0, veg_only: bool = False,
     result = []
 
     for s in shops:
-        if cuisine and cuisine.lower() != s["cuisine"].lower():
+        if cuisine and cuisine.lower() not in s["cuisine"].lower():
             continue
         if s["rating"] < rating:
             continue
@@ -415,8 +415,8 @@ def update_me(data: ProfileUpdate, card = Depends(key_card)):
 
 
 
-from fastapi.responses import RedirectResponse
+from fastapi.responses import FileResponse
 
 @app.get("/")
 def home():
-    return RedirectResponse("/docs")
+    return FileResponse(os.path.join(os.path.dirname(__file__), "chat.html"))
