@@ -47,6 +47,7 @@ async def chat(data: Chat, card = Depends(main.key_card)):
     bill = None
     last_id = data.last_id or None
     message = data.message
+    tokens = [0, 0]
 
     async with Client(streamable_http_client(site() + "/mcp", http_client=web)) as client:
         tools = []
@@ -61,6 +62,8 @@ async def chat(data: Chat, card = Depends(main.key_card)):
                 model="gemini-3.5-flash-lite", system_instruction=RULES,
                 input=message, tools=tools, previous_interaction_id=last_id)
             last_id = reply.id
+            tokens[0] += reply.usage.total_input_tokens or 0
+            tokens[1] += (reply.usage.total_output_tokens or 0) + (getattr(reply.usage, "total_thought_tokens", 0) or 0)
 
             results = []
             for step in reply.steps:
@@ -74,8 +77,8 @@ async def chat(data: Chat, card = Depends(main.key_card)):
                                     "result": [{"type": "text", "text": text}]})
 
             if not results:
-                return {"reply": reply.output_text, "tools": used, "bill": bill, "last_id": last_id}
+                 return {"tokens": tokens, "reply": reply.output_text, "tools": used, "bill": bill, "last_id": last_id}
             message = results
 
-    return {"reply": "I couldn't finish that. Please try again.", "tools": used,
+    return {"tokens": tokens, "reply": "I couldn't finish that. Please try again.", "tools": used,
             "bill": bill, "last_id": ""}
