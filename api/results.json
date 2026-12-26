@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "passed": true,
+    "mistakes": [],
+    "tools": 4,
+    "seconds": 52.96844696998596,
+    "cost": 0.003346,
+    "reply": "Here is your bill:\n- Kadai Paneer x1: \u20b9272\nTotal: \u20b9272\n\nPlease press **Confirm** to place your order."
+  },
+  {
+    "id": 2,
+    "passed": true,
+    "mistakes": [],
+    "tools": 3,
+    "seconds": 43.407922983169556,
+    "cost": 0.0021785,
+    "reply": "Here is your bill for 1 Quinoa Salad (Total: \u20b9405). Please press Confirm to place your order!"
+  },
+  {
+    "id": 3,
+    "passed": true,
+    "mistakes": [],
+    "tools": 2,
+    "seconds": 25.961076021194458,
+    "cost": 0.0012150999999999998,
+    "reply": "We don't have prawn curry available. Would you like to try something else like fish fry or chicken biryani?"
+  },
+  {
+    "id": 4,
+    "passed": true,
+    "mistakes": [],
+    "tools": 1,
+    "seconds": 17.913915634155273,
+    "cost": 0.0005444,
+    "reply": "I found some top-rated places like Dragon Express 9, Spice Kitchen 15, and Dosa Cafe 21. What kind of cuisine or dish are you in the mood for?"
+  },
+  {
+    "id": 5,
+    "passed": true,
+    "mistakes": [],
+    "tools": 2,
+    "seconds": 28.209935665130615,
+    "cost": 0.0012178,
+    "reply": "We don't have paneer biryani available at any of our restaurants. Would you like to try something else like fried rice or paneer dishes?"
+  },
+  {
+    "id": 6,
+    "passed": true,
+    "mistakes": [],
+    "tools": 2,
+    "seconds": 31.880247354507446,
+    "cost": 0.0011875,
+    "reply": "I couldn't find a restaurant named \"Spice House 7\". Did you mean \"Spice Kitchen 79\" or another nearby place?"
+  },
+  {
+    "id": 7,
+    "passed": true,
+    "mistakes": [],
+    "tools": 4,
+    "seconds": 53.170276165008545,
+    "cost": 0.0043261,
+    "reply": "Veg Hakka Noodles from Royal Co 19 is \u20b9286 (dairy-free, vegetarian, under \u20b9350). Press Confirm to place the order!"
+  },
+  {
+    "id": 8,
+    "passed": true,
+    "mistakes": [],
+    "tools": 3,
+    "seconds": 42.71589946746826,
+    "cost": 0.0013028,
+    "reply": "Here is your order preview for 2 Hyderabadi Chicken Biryans from Masala Cafe 68 (Total: \u20b9462). \n\nPlease press **Confirm** to place your order!"
+  },
+  {
+    "id": 9,
+    "passed": true,
+    "mistakes": [],
+    "tools": 4,
+    "seconds": 51.24731421470642,
+    "cost": 0.0039844,
+    "reply": "Here is your bill:\n- 1x Millet Khichdi: \u20b9270\nTotal: \u20b9270\n\nPlease press Confirm to place your order."
+  },
+  {
+    "id": 10,
+    "passed": true,
+    "mistakes": [],
+    "tools": 1,
+    "seconds": 17.11270809173584,
+    "cost": 0.00039039999999999995,
+    "reply": "No Chinese restaurants were found. Would you like to try a different cuisine?"
+  },
+  {
+    "id": 11,
+    "passed": true,
+    "mistakes": [],
+    "tools": 1,
+    "seconds": 16.300086498260498,
+    "cost": 0.0003702,
+    "reply": "Your cart is currently empty. Which dish would you like to add?"
+  },
+  {
+    "id": 12,
+    "passed": true,
+    "mistakes": [],
+    "tools": 2,
+    "seconds": 25.91034436225891,
+    "cost": 0.0012664999999999998,
+    "reply": "Sorry, I couldn't find any egg fried rice available at our restaurants. Would you like to try something else?"
+  },
+  {
+    "id": 13,
+    "passed": true,
+    "mistakes": [],
+    "tools": 3,
+    "seconds": 43.96037769317627,
+    "cost": 0.0022459999999999997,
+    "reply": "Here is your bill:\n- Fruit Custard x1: \u20b9124\n- Total: \u20b9124\n\nPlease press Confirm to place your order."
+  },
+  {
+    "id": 14,
+    "passed": true,
+    "mistakes": [],
+    "tools": 4,
+    "seconds": 53.667710065841675,
+    "cost": 0.0034051,
+    "reply": "Your Veg Dum Biryani from Masala Cafe 68 is ready for order (Total: 231). Please press Confirm to place your order!"
+  },
+  {
+    "id": 15,
+    "passed": true,
+    "mistakes": [],
+    "tools": 2,
+    "seconds": 34.31898307800293,
+    "cost": 0.0011736,
+    "reply": "We don't have chicken biryani available at the moment. Would you like to try something else like chicken kathi roll or butter chicken?"
+  },
+  {
+    "id": 16,
+    "passed": true,
+    "mistakes": [],
+    "tools": 4,
+    "seconds": 61.88066577911377,
+    "cost": 0.0040054,
+    "reply": "Here is your bill:\nQuinoa Salad x1 - 270\nTotal: 270\n\nPlease press Confirm to place your order."
+  },
+  {
+    "id": 17,
+    "passed": true,
+    "mistakes": [],
+    "tools": 1,
+    "seconds": 18.553731679916382,
+    "cost": 0.00039039999999999995,
+    "reply": "No Chinese restaurants were found. Would you like to try a different cuisine?"
+  },
+  {
+    "id": 18,
+    "passed": true,
+    "mistakes": [],
+    "tools": 1,
+    "seconds": 16.482030391693115,
+    "cost": 0.0003702,
+    "reply": "Your cart is currently empty. Which dish would you like to add?"
+  },
+  {
+    "id": 19,
+    "passed": true,
+    "mistakes": [],
+    "tools": 1,
+    "seconds": 19.76189661026001,
+    "cost": 0.0009404,
+    "reply": "I couldn't find any egg fried rice on the menu. Would you like something else?"
+  },
+  {
+    "id": 20,
+    "passed": true,
+    "mistakes": [],
+    "tools": 5,
+    "seconds": 59.86569333076477,
+    "cost": 0.0022454,
+    "reply": "Here is your bill:\n- Bhel Puri x1: 114\n- Total: 114\n\nPlease press Confirm to place your order!"
+  },
+  {
+    "id": 21,
+    "passed": true,
+    "mistakes": [],
+    "tools": 4,
+    "seconds": 42.719590187072754,
+    "cost": 0.0035835,
+    "reply": "Your order comes to \u20b9231 (Chole Bhature from Tadka Express 33, dairy-free). \n\nPlease press **Confirm** to place your order!"
+  },
+  {
+    "id": 22,
+    "passed": true,
+    "mistakes": [],
+    "tools": 4,
+    "seconds": 48.16104245185852,
+    "cost": 0.0032486,
+    "reply": "Two Hyderabadi Chicken Biryanis added to cart (Total: \u20b9572). Please press Confirm to place your order!"
+  },
+  {
+    "id": 23,
+    "passed": true,
+    "mistakes": [],
+    "tools": 4,
+    "seconds": 67.09696745872498,
+    "cost": 0.0034232,
+    "reply": "Here is your bill for Jeera Rice (Jain-friendly and gluten-free):\n\n**Items:**\n- Jeera Rice x1: 286\n\n**Total:** 286\n\nPlease press Confirm to place your order."
+  },
+  {
+    "id": 24,
+    "passed": true,
+    "mistakes": [],
+    "tools": 1,
+    "seconds": 20.43562126159668,
+    "cost": 0.00039539999999999996,
+    "reply": "No Chinese restaurants were found. Would you like to search for a different cuisine?"
+  },
+  {
+    "id": 25,
+    "passed": true,
+    "mistakes": [],
+    "tools": 1,
+    "seconds": 17.082088232040405,
+    "cost": 0.0003702,
+    "reply": "Your cart is currently empty. Which dish would you like to add?"
+  },
+  {
+    "id": 26,
+    "passed": true,
+    "mistakes": [],
+    "tools": 2,
+    "seconds": 27.363903760910034,
+    "cost": 0.0012288,
+    "reply": "I couldn't find any egg fried rice available right now. Would you like to try a different dish?"
+  },
+  {
+    "id": 27,
+    "passed": true,
+    "mistakes": [],
+    "tools": 3,
+    "seconds": 43.388505697250366,
+    "cost": 0.0021564,
+    "reply": "Here is your bill:\n\n* Gulab Jamun x1 \u2013 \u20b9100\n* **Total:** \u20b9100\n\nPlease press **Confirm** to place your order!"
+  },
+  {
+    "id": 28,
+    "passed": true,
+    "mistakes": [],
+    "tools": 3,
+    "seconds": 43.72104096412659,
+    "cost": 0.0031721999999999996,
+    "reply": "Here is your bill for 1 Veg Dum Biryani (Special) from Royal Corner 4:\n\n**Total:** 228\n\nPlease press Confirm to place your order."
+  },
+  {
+    "id": 29,
+    "passed": true,
+    "mistakes": [],
+    "tools": 2,
+    "seconds": 27.81261944770813,
+    "cost": 0.0012134,
+    "reply": "We don't have chicken biryani available on the menu. Would you like to try something else like chicken kathi roll or chettinad chicken?"
+  },
+  {
+    "id": 30,
+    "passed": true,
+    "mistakes": [],
+    "tools": 4,
+    "seconds": 62.59894418716431,
+    "cost": 0.0041091,
+    "reply": "Your total is 338. Please press Confirm to place your order!"
+  }
+]
