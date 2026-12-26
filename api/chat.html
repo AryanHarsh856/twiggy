@@ -232,6 +232,27 @@ el("cartButton").onclick = async () => {
   el("cartButton").textContent = hidden ? "🛒 View cart" : "🛒 Hide cart";
   if (!hidden) await loadCart();
 };
+document.querySelector("aside").insertAdjacentHTML("beforeend",
+  '<details id="profile" style="white-space:normal;margin-top:20px"><summary>📍 Delivery details</summary>' +
+  '<input id="address" placeholder="Address" style="width:100%">' +
+  '<input id="budget" type="number" placeholder="Budget in ₹" style="width:100%">' +
+  '<button onclick="saveProfile()">Save</button></details>');
+
+el("profile").ontoggle = async () => {
+  if (!el("profile").open) return;
+  const me = await call("GET", "/me");
+  el("address").value = me.address || "";
+  el("budget").value = me.budget || "";
+};
+
+async function saveProfile() {
+  try {
+    await call("PUT", "/me", { address: el("address").value, budget: Number(el("budget").value) });
+    document.querySelectorAll(".confirm").forEach(b => b.remove());
+    show("✅ Delivery details saved.");
+  } catch (error) { show("⚠️ " + error.message); }
+}
+
 </script>
 </body>
 </html>
