@@ -1,0 +1,29 @@
+[
+  {
+    "id": 3,
+    "passed": true,
+    "mistakes": [],
+    "tools": 2,
+    "seconds": 28.112085103988647,
+    "cost": 0.0014837,
+    "reply": "There is no safe option for prawn curry for your diet or allergies."
+  },
+  {
+    "id": 10,
+    "passed": true,
+    "mistakes": [],
+    "tools": 1,
+    "seconds": 16.861305475234985,
+    "cost": 0.0004050999999999999,
+    "reply": "There are no safe options for your diet for Chinese food."
+  },
+  {
+    "id": 12,
+    "passed": true,
+    "mistakes": [],
+    "tools": 2,
+    "seconds": 25.793458223342896,
+    "cost": 0.0012772999999999999,
+    "reply": "There is no safe option for your diet or allergies matching egg fried rice."
+  }
+]
