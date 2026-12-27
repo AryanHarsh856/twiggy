@@ -86,6 +86,3 @@ The agent is instructed to act on clear requests and to ask one question when a 
 - **Delivery time** is estimated from preparation time and straight-line distance from the middle of the city, not from the typed address.
 - **Budget** filters search and adds a warning to the bill. It does not block an order, because the user still has to confirm it.
 
-## With more time
-
-A confirm step for removals and cancellations, order history preferences, pushed live tracking, faster replies and stricter automated evals.
