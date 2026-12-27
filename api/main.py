@@ -181,6 +181,16 @@ same_words = {
     "wheat": ["gluten"],
     "prawn": ["shellfish"],
     "prawns": ["shellfish"],
+      "groundnut": ["peanut"],
+    "groundnuts": ["peanut"],
+    "seafood": ["shellfish"],
+    "shrimp": ["shellfish"],
+    "cashew": ["tree_nut"],
+    "cashews": ["tree_nut"],
+    "almond": ["tree_nut"],
+    "almonds": ["tree_nut"],
+    "curd": ["dairy"],
+    "paneer": ["dairy"],
 }
 
 def is_safe(user, dish):
