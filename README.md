@@ -21,6 +21,30 @@
 - **Safety in code:** the model cannot override diet, allergy or confirmation checks
 - **Measured:** an eval script over 30 sample intents and 5 safety tests
 
+## Test login
+
+On the [live app](https://twiggy-genie-blond-sigma.vercel.app), click **Log in**:
+
+- Email: `priya@test.com`
+- Password: `test1234`
+
+This shared demo account is vegetarian, allergic to peanuts and based in Bengaluru, so its cart may already hold items. You can also sign up for a fresh account.
+
+## Feature status
+
+| Feature | Status |
+|---|---|
+| Sign up, log in, profile | ✅ Done. Address and budget can be edited; diet, allergies and city are set at sign-up |
+| Search, menus, cart, order lifecycle, closed restaurants | ✅ Done. Opening hours are not checked |
+| MCP server with the 8 required tools | ✅ Done |
+| Agent: multi-turn edits, clarifying questions, confirm before ordering | ✅ Done. Asking when unclear relies on model instructions |
+| Guardrails: diet, allergens, ₹2,000, injected text | ✅ Done |
+| Evals and safety tests | ✅ Done. Eval checks are lenient |
+| Streaming replies and tool trace | ✅ Done |
+| Hinglish replies | 🟡 Instruction to the model, not covered by evals |
+| Order history preferences, pushed live tracking | ❌ Not built |
+| Voice, group orders, time or weather suggestions | ❌ Not built |
+
 ## How it works
 
 ```mermaid
@@ -90,11 +114,10 @@ python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-Create `api/.env`:
+Copy `.env.example` to `.env` inside `api`, then fill in your values:
 
-```
-DATABASE_URL=your_postgres_connection_string
-GEMINI_API_KEY=your_gemini_key
+```powershell
+copy .env.example .env
 ```
 
 ```powershell
@@ -147,6 +170,18 @@ api/
   test_safety.py   safety tests
   data/            provided dataset
 ```
+
+## AI usage log
+
+I used an AI assistant (Claude) throughout this project.
+
+| Area | How AI was used | My part |
+|---|---|---|
+| Planning and design | Explained the brief, proposed the database tables and architecture | Chose Python over TypeScript and decided the look of the web app |
+| Code | Wrote most of the backend, MCP server, agent, web page, evals and tests | Added it step by step, ran it and tested it |
+| Debugging | Diagnosed errors and suggested fixes | Reproduced the errors and applied the fixes |
+| Documentation | Drafted this README and ARCHITECTURE.md | Reviewed and published them |
+| Deployment | Gave setup steps | Set up Neon, GitHub and Vercel |
 
 ## Known limitations and next steps
 
