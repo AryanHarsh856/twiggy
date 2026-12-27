@@ -302,6 +302,9 @@ def make_bill(db, user):
     if total == 0:
         raise HTTPException(400, "Your cart is empty")
 
+    if user["budget"] and total > user["budget"]:                    # ← new
+        items = items + f"WARNING: total {total} is above your budget of {user['budget']}. "   # ← new
+
     return items, total
 
 @app.post("/preview")
