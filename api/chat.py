@@ -84,3 +84,67 @@ async def chat(data: Chat, card = Depends(main.key_card)):
 
     return {"tokens": tokens, "reply": "I couldn't finish that. Please try again.", "tools": used,
             "bill": bill, "last_id": ""}
+
+
+from fastapi.responses import StreamingResponse
+
+def line(**values):
+    return json.dumps(values) + "\n"
+
+async def answer(data, token):
+    web = httpx2.AsyncClient(headers={"Authorization": "Bearer " + token}, timeout=60)
+    bill = None
+    last_id = data.last_id or None
+    message = data.message
+    try:
+        async with Client(streamable_http_client(site() + "/mcp", http_client=web)) as client:
+            tools = []
+            for t in (await client.list_tools()).tools:
+                if t.name in ALLOWED:
+                    tools.append({"type": "function", "name": t.name,
+                                  "description": t.description, "parameters": t.input_schema})
+
+            ai = genai.Client()
+            for step_number in range(8):
+                calls = {}
+                stream = await ai.aio.interactions.create(
+                    model="gemini-3.5-flash-lite", system_instruction=RULES,
+                    input=message, tools=tools, previous_interaction_id=last_id, stream=True)
+
+                async for event in stream:
+                    if getattr(event, "interaction", None):
+                        last_id = event.interaction.id
+                    if event.event_type == "step.start" and event.step.type == "function_call":
+                        calls[event.index] = {"id": event.step.id, "name": event.step.name, "args": ""}
+                    if event.event_type == "step.delta":
+                        if event.delta.type == "text":
+                            yield line(type="text", text=event.delta.text)
+                        if event.delta.type == "arguments_delta":
+                            calls[event.index]["args"] += event.delta.arguments
+
+                results = []
+                for call in calls.values():
+                    if call["name"] not in ALLOWED:
+                        continue
+                    values = json.loads(call["args"] or "{}")
+                    text, failed = await run_tool(client, call["name"], values, data.message)
+                    yield line(type="tool", tool=call["name"], input=values, failed=failed)
+                    if call["name"] == "preview_order" and not failed:
+                        bill = json.loads(text)
+                    results.append({"type": "function_result", "name": call["name"],
+                                    "call_id": call["id"],
+                                    "result": [{"type": "text", "text": text}]})
+
+                if not results:
+                    break
+                message = results
+
+        yield line(type="done", bill=bill, last_id=last_id)
+    except Exception as error:
+        print(error)
+        yield line(type="error", text="Something went wrong. Please try again.")
+
+@router.post("/chat/stream")
+async def chat_stream(data: Chat, card = Depends(main.key_card)):
+    main.me(card)
+    return StreamingResponse(answer(data, card.credentials), media_type="application/x-ndjson")
